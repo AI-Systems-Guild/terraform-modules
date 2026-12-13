@@ -55,6 +55,14 @@ jobs:
             test-directory: examples/platform-identities
             run-terraform-test: false
             run-checkov: false
+          - terraform-directory: modules/workload-identity
+            test-directory: modules/workload-identity
+            run-terraform-test: true
+            run-checkov: false
+          - terraform-directory: examples/workload-identity
+            test-directory: examples/workload-identity
+            run-terraform-test: false
+            run-checkov: false
     with:
       terraform-directory: ${{ matrix.terraform-directory }}
       test-directory: ${{ matrix.test-directory }}
