@@ -20,7 +20,7 @@ examples/
 
 Further modules are planned in small slices: Artifact Registry, Secret Manager, Cloud Run, and billing budgets. Network, Cloud SQL, Pub/Sub, GKE, GPU, and monitoring modules follow only when the first workload needs them.
 
-All implemented modules have input validation, examples, mock-provider tests, and provider lock files. The WIF module scopes impersonation to one numeric GitHub organization and repository ID, exact ref, and protected environment. Cloud Storage enforces uniform bucket access and public access prevention, enables versioning by default, and disables force deletion. Checkov policies for dynamically composed WIF CEL and centrally configured Cloud Audit Logs are narrowly suppressed with documented reasons; tests directly assert the WIF conditions.
+All implemented modules have input validation, examples, mock-provider tests, and provider lock files. The WIF module scopes impersonation to one numeric GitHub organization and repository ID, exact ref, and protected environment. Cloud Storage enforces uniform bucket access and public access prevention, enables versioning by default, and disables force deletion. Checkov policies for the composed WIF CEL condition and project-wide Cloud Audit Logs are narrowly suppressed with documented reasons. Central audit logging belongs in cloud-foundation and is not implemented yet; do not use the bucket module for sensitive or production workloads until that prerequisite exists.
 
 ## Validation
 

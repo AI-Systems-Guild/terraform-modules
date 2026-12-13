@@ -1,5 +1,5 @@
 resource "google_storage_bucket" "this" {
-  #checkov:skip=CKV_GCP_62: Cloud Storage Data Access audit logs are configured centrally by cloud-foundation; legacy per-bucket usage logging is intentionally not duplicated here.
+  #checkov:skip=CKV_GCP_62: Project-wide Cloud Audit Logs belong to cloud-foundation, which is not implemented yet; this module intentionally omits legacy per-bucket usage logging.
   project                     = var.project_id
   name                        = var.name
   location                    = var.location
