@@ -63,6 +63,22 @@ jobs:
             test-directory: examples/workload-identity
             run-terraform-test: false
             run-checkov: false
+          - terraform-directory: modules/cloud-storage
+            test-directory: modules/cloud-storage
+            run-terraform-test: true
+            run-checkov: false
+          - terraform-directory: examples/cloud-storage
+            test-directory: examples/cloud-storage
+            run-terraform-test: false
+            run-checkov: false
+          - terraform-directory: modules/cloud-storage
+            test-directory: modules/cloud-storage
+            run-terraform-test: true
+            run-checkov: false
+          - terraform-directory: examples/cloud-storage
+            test-directory: examples/cloud-storage
+            run-terraform-test: false
+            run-checkov: false
     with:
       terraform-directory: ${{ matrix.terraform-directory }}
       test-directory: ${{ matrix.test-directory }}
