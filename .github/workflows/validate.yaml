@@ -1,0 +1,63 @@
+name: Validate Terraform modules
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  workflow-static-checks:
+    name: Workflow syntax and security
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Go for actionlint
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.4"
+      - name: Set up uv for zizmor
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          version: latest-known
+      - name: Check workflow syntax
+        run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12 .github/workflows/*.yaml
+      - name: Check workflow security
+        run: uvx --from zizmor==1.33.1 zizmor .github/workflows
+
+  terraform:
+    name: Terraform validation and tests
+    uses: AI-Systems-Guild/github-actions/.github/workflows/terraform-ci.yaml@72ab4d47f7174a1b5b267514ab9a3701de855110
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - terraform-directory: examples/project-services
+            test-directory: modules/project-services
+            run-terraform-test: true
+            run-checkov: true
+          - terraform-directory: modules/service-account
+            test-directory: modules/service-account
+            run-terraform-test: true
+            run-checkov: false
+          - terraform-directory: modules/iam
+            test-directory: modules/iam
+            run-terraform-test: true
+            run-checkov: false
+          - terraform-directory: examples/platform-identities
+            test-directory: examples/platform-identities
+            run-terraform-test: false
+            run-checkov: false
+    with:
+      terraform-directory: ${{ matrix.terraform-directory }}
+      test-directory: ${{ matrix.test-directory }}
+      run-terraform-test: ${{ matrix.run-terraform-test }}
+      run-checkov: ${{ matrix.run-checkov }}
+      terraform-version: "1.17.0"
