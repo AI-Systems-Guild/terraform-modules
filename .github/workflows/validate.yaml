@@ -73,6 +73,54 @@ jobs:
             test-directory: examples/cloud-storage
             run-terraform-test: false
             run-checkov: false
+          - terraform-directory: modules/folder
+            test-directory: modules/folder
+            run-terraform-test: false
+            run-checkov: false
+          - terraform-directory: modules/project
+            test-directory: modules/project
+            run-terraform-test: false
+            run-checkov: false
+          - terraform-directory: modules/network
+            test-directory: modules/network
+            run-terraform-test: false
+            run-checkov: false
+          - terraform-directory: modules/gke
+            test-directory: modules/gke
+            run-terraform-test: false
+            run-checkov: false
+          - terraform-directory: modules/argocd
+            test-directory: modules/argocd
+            run-terraform-test: false
+            run-checkov: false
+          - terraform-directory: modules/cloud-run
+            test-directory: modules/cloud-run
+            run-terraform-test: false
+            run-checkov: false
+          - terraform-directory: modules/cloudsql
+            test-directory: modules/cloudsql
+            run-terraform-test: false
+            run-checkov: false
+          - terraform-directory: modules/gemini
+            test-directory: modules/gemini
+            run-terraform-test: false
+            run-checkov: false
+          - terraform-directory: modules/connectivity-hub
+            test-directory: modules/connectivity-hub
+            run-terraform-test: false
+            run-checkov: false
+          - terraform-directory: modules/vpc-sc
+            test-directory: modules/vpc-sc
+            run-terraform-test: false
+            run-checkov: false
+          - terraform-directory: modules/pubsub
+            test-directory: modules/pubsub
+            run-terraform-test: false
+            run-checkov: false
+          - terraform-directory: modules/cloud-scheduler
+            test-directory: modules/cloud-scheduler
+            run-terraform-test: false
+            run-checkov: false
     with:
       terraform-directory: ${{ matrix.terraform-directory }}
       test-directory: ${{ matrix.test-directory }}
