@@ -44,3 +44,5 @@ terraform -chdir=modules/workload-identity test -no-color
 ```
 
 Tests use a mocked Google provider and make no cloud requests or IAM changes. A passing test is not evidence of live GitHub-to-GCP token exchange; verify the claim mapping in a dedicated onboarding project only after explicit provisioning approval.
+
+The platform bootstrap also sets `github_workflow_ref` to the caller path and protected branch, and `github_job_workflow_ref` to the exact reusable workflow path and full SHA. Use separate pools for plan and apply to isolate same-repository identities.

@@ -27,12 +27,15 @@ resource "google_iam_workload_identity_pool_provider" "github" {
     "attribute.environment"         = "assertion.environment"
   }
 
-  attribute_condition = join(" && ", [
+  attribute_condition = join(" && ", concat([
     "assertion.repository_owner_id == '${var.github_owner_id}'",
     "assertion.repository_id == '${var.github_repository_id}'",
     "assertion.ref == '${var.github_ref}'",
     "assertion.environment == '${var.github_environment}'",
-  ])
+    ],
+    var.github_workflow_ref == "" ? [] : ["assertion.workflow_ref == '${var.github_workflow_ref}'"],
+    var.github_job_workflow_ref == "" ? [] : ["assertion.job_workflow_ref == '${var.github_job_workflow_ref}'"],
+  ))
 
   oidc {
     issuer_uri = "https://token.actions.githubusercontent.com"

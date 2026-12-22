@@ -129,3 +129,25 @@ variable "disabled" {
   type        = bool
   default     = false
 }
+
+variable "github_workflow_ref" {
+  description = "Exact caller workflow path and Git ref. Omit to leave this claim unrestricted."
+  type        = string
+  default     = ""
+
+  validation {
+    condition     = var.github_workflow_ref == "" || can(regex("^[A-Za-z0-9_.@/-]+$", var.github_workflow_ref))
+    error_message = "Supply a valid exact caller workflow path and git ref."
+  }
+}
+
+variable "github_job_workflow_ref" {
+  description = "Exact reusable workflow path and immutable commit SHA. Omit to leave this claim unrestricted."
+  type        = string
+  default     = ""
+
+  validation {
+    condition     = var.github_job_workflow_ref == "" || can(regex("^[A-Za-z0-9_./-]+@[0-9a-f]{40}$", var.github_job_workflow_ref))
+    error_message = "Supply a valid exact reusable workflow path and immutable commit sha."
+  }
+}

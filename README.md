@@ -1,26 +1,17 @@
 # AI Systems Guild — Terraform Modules
 
-Reusable, independently testable Google Cloud Terraform modules. Implemented slices are `project-services`, `service-account`, additive least-privilege `iam`, GitHub Actions Workload Identity Federation, and Cloud Storage. No GCP infrastructure has been provisioned.
+Reusable, independently testable Google Cloud Terraform modules. Use the foundation root in ai-infra-lz and the three workload roots in ai-infra-code as composition examples.
 
-## Module layout
+## Module catalog
 
-```text
-modules/
-├── project-services/
-├── service-account/
-├── iam/
-├── workload-identity/
-└── cloud-storage/
-examples/
-├── project-services/
-├── platform-identities/
-├── workload-identity/
-└── cloud-storage/
-```
+| Layer | Modules |
+| --- | --- |
+| Bootstrap | `workload-identity`, `service-account`, `cloud-storage`, `project-services` |
+| Landing zone | `folder`, `project`, `network`, `iam` |
+| Workloads | `gke`, `argocd`, `cloud-run`, `cloudsql`, `gemini`, `cloud-storage`, `pubsub`, `cloud-scheduler` |
+| Connectivity and governance | `connectivity-hub`, `vpc-sc` |
 
-Further modules are planned in small slices: Artifact Registry, Secret Manager, Cloud Run, and billing budgets. Network, Cloud SQL, Pub/Sub, GKE, GPU, and monitoring modules follow only when the first workload needs them.
-
-All implemented modules have input validation, examples, mock-provider tests, and provider lock files. The WIF module scopes impersonation to one numeric GitHub organization and repository ID, exact ref, and protected environment. Cloud Storage enforces uniform bucket access and public access prevention, enables versioning by default, and disables force deletion. Checkov policies for the composed WIF CEL condition and project-wide Cloud Audit Logs are narrowly suppressed with documented reasons. Central audit logging belongs in cloud-foundation and is not implemented yet; do not use the bucket module for sensitive or production workloads until that prerequisite exists.
+The platform uses Vertex AI publisher models for Gemini and a dry-run VPC Service Controls perimeter. Each module README describes its inputs, outputs, and operational prerequisites. The original example roots exercise the bootstrap and IAM modules.
 
 ## Validation
 
