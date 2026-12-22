@@ -34,6 +34,9 @@ jobs:
       - name: Check workflow security
         run: uvx --from zizmor==1.33.1 zizmor .github/workflows
 
+      - name: Scan Terraform with Checkov
+        run: uvx --from checkov==3.2.510 checkov --directory . --framework terraform --skip-download --quiet
+
   terraform:
     name: Terraform validation and tests
     uses: AI-Systems-Guild/github-actions/.github/workflows/terraform-ci.yaml@72ab4d47f7174a1b5b267514ab9a3701de855110
@@ -44,7 +47,7 @@ jobs:
           - terraform-directory: examples/project-services
             test-directory: modules/project-services
             run-terraform-test: true
-            run-checkov: true
+            run-checkov: false
           - terraform-directory: modules/service-account
             test-directory: modules/service-account
             run-terraform-test: true
